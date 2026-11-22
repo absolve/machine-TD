@@ -76,6 +76,19 @@ const EXPLO_SOUND := "explode_small"
 ## **换关卡时会跟着一起被清掉**，不会在下一关的同一坐标冒出一坨上一关的尸体。
 ## （残骸本身不做池化，理由见 script/fx/wreckage.gd 的头部注释。）
 const WRECKAGE_SCENE := "res://scene/fx/wreckage.tscn"
+const ENEMY_SPAWN_EFFECT_SCENE := "res://scene/fx/enemy_spawn_effect.tscn"
+
+
+## 敌人出生特效：短促扩散环 + 上下两圈脉冲标记。
+## Boss 会传入自己的身份色，普通敌人由 enemy.gd 传入青色。
+func playEnemySpawn(pos: Vector2, effectColor: Color = Color(0.45, 0.82, 1.0, 1.0)) -> void:
+	if not ResourceLoader.exists(ENEMY_SPAWN_EFFECT_SCENE):
+		push_warning("enemy spawn effect scene missing: " + ENEMY_SPAWN_EFFECT_SCENE)
+		return
+	var fx: Node2D = (load(ENEMY_SPAWN_EFFECT_SCENE) as PackedScene).instantiate()
+	fx.set("effectColor", effectColor)
+	fx.global_position = pos
+	add_child(fx)
 
 
 ## 在 pos 生成一坨敌人残骸。

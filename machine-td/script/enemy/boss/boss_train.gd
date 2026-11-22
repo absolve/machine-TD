@@ -13,16 +13,16 @@ extends "res://script/enemy/enemy.gd"
 ## ⚠️ 这里 `extends enemy.gd` 而不是 `boss.gd`，是有意的（§25.7 第 3 条）：
 ##    `boss.gd::_physics_process` 每帧把头顶血条压掉（顶部大血条才是 boss 的血条），
 ##    而列车顶部只有**一条**合成血条，"到底哪节在掉血"必须靠头顶血条回答。
-##    代价是光环绘制这里自己写一遍（约 15 行），不去改基类影响现有 7 种 boss。
+##    代价是悬停范围绘制这里自己写一遍，不去改基类影响现有 Boss。
 ##
 ## 火力不在这边：每节车厢场景里挂一座 `BaseTurret` 子节点（与实验坦克同一套零件），
 ## 所以 `enemyInfo` 里 `atk` / `scope` 都是 0，炮塔数值在场景 Inspector 里。
 
 const TrainConductor := preload("res://script/enemy/boss/train_conductor.gd")
 
-## 光环半径（像素）：boss 的身份标识，不是攻击范围（车厢自己不开火）。
-const AURA_RADIUS := 88.0
-const AURA_PULSE_SPEED := 1.6
+## 每节的炮塔独立拥有雷达范围，悬停 / 选中该车厢时逐个显示。
+const RANGE_SEGMENT_COUNT := 8
+const RANGE_PULSE_SPEED := 1.6
 
 ## 槽位：< 0 = 头节（关卡生成的那节，负责建编组）；>= 1 = 编组生成的跟随节。
 ## ⚠️ 只能靠 `spawnEnemy` 的 `props` 注入，不能靠 `enemyInfo`：跟随节与头节是同一个兵种。
@@ -39,6 +39,8 @@ func _ready() -> void:
 	parent = get_parent() as PathFollow2D
 	setupEnemyInfo()
 	bossAuraColor = Game.enemyInfo.get(enemyType, {}).get("bossAuraColor", bossAuraColor)
+	mouse_entered.connect(setHovered.bind(true))
+	mouse_exited.connect(setHovered.bind(false))
 	if trainSlot >= 0:
 		trainGroup = TrainConductor.groups.get(trainGroupId)
 		if trainGroup != null:
@@ -65,19 +67,31 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	if dead:
 		return
-	auraPhase = fmod(auraPhase + delta * AURA_PULSE_SPEED, TAU)
+	auraPhase = fmod(auraPhase + delta * RANGE_PULSE_SPEED, TAU)
 	queue_redraw()
 
 
 func _draw() -> void:
 	super._draw()
+	if not hovered and not selected:
+		return
 	var pulse: float = 0.5 + 0.5 * sin(auraPhase)
-	var fill: Color = Color(bossAuraColor.r, bossAuraColor.g, bossAuraColor.b,
-		0.05 + 0.04 * pulse)
-	var edge: Color = Color(bossAuraColor.r, bossAuraColor.g, bossAuraColor.b,
-		0.35 + 0.20 * pulse)
-	draw_circle(Vector2.ZERO, AURA_RADIUS, fill)
-	draw_arc(Vector2.ZERO, AURA_RADIUS, 0.0, TAU, 48, edge, 2.0)
+	var fill: Color = Color(bossAuraColor.r, bossAuraColor.g, bossAuraColor.b, 0.06 + 0.04 * pulse)
+	var edge: Color = Color(bossAuraColor.r, bossAuraColor.g, bossAuraColor.b, 0.65 + 0.25 * pulse)
+	for node in get_children():
+		if not (node is BaseTurret):
+			continue
+		var bossTurret: BaseTurret = node as BaseTurret
+		if bossTurret.ownerType != BaseTurret.OwnerType.ENEMY or bossTurret.radarScope <= 0.0:
+			continue
+		var center: Vector2 = to_local(bossTurret.global_position)
+		var scope: float = bossTurret.radarScope
+		draw_circle(center, scope, fill)
+		draw_arc(center, scope * 0.72, 0.0, TAU, 48,
+			Color(edge.r, edge.g, edge.b, 0.22), 1.5)
+		for i in RANGE_SEGMENT_COUNT:
+			var start: float = auraPhase + TAU * float(i) / float(RANGE_SEGMENT_COUNT)
+			draw_arc(center, scope, start, start + 0.34, 12, edge, 2.5)
 
 
 ## ── 减速：整列共用一张表（§25.7 第 1 条）──

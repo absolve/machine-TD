@@ -43,6 +43,7 @@ var spawnSeq: int = 0
 ##    （玩家实测：敌人被消灭后地图上留一个红圈）。
 ##    与防御塔同一套做法（tower.gd 也是自己画），敌人没了圈自然就没了。
 var selected = false
+var hovered: bool = false
 ## 雷达扫描线角度（选中时那条旋转的亮线，与防御塔的观感一致）
 var radarSweepAngle: float = 0.0
 var rotationSpeed = 10
@@ -87,7 +88,8 @@ const MAX_SLOW_RATIO: float = 0.9
 ## ⚠️ 成员名不叫 `muzzle`：attackTower() 和几个子类里都有 `var muzzle: Vector2` 这个
 ##    局部变量，重名会触发 SHADOWED_VARIABLE 警告。
 @onready var muzzleMarker: Marker2D = get_node_or_null("turret/Muzzle")
-## 血条。**必须是敌人的子节点**（见 _processLifeBar 的注释：放 CanvasLayer 下会跑到屏幕外）。
+## 血条。保留为敌人子节点；场景中的 top_level 让它不继承路线转角的旋转，
+## 位置则由 _physics_process() 跟随路径节点更新。
 @onready var lifeBar = get_node_or_null("LifeBar")
 @onready var delayTimer = $Delay
 @onready var radar = $radar
@@ -112,6 +114,7 @@ const MAX_SLOW_RATIO: float = 0.9
 ## 详见 [method playTurretRecoil]。
 @export var turretRecoil: float = 5.0
 const LIFE_BAR_OFFSET := Vector2(0.0, -50.0)
+const SPAWN_EFFECT_SECONDS := 0.42
 ## 被击中后血条亮多久（秒）。数值沿用血条场景里 Timer 原本的 3.0，改这里就够。
 ## 选中敌人期间血条一律不显示（见 setSelected），选中前被打过的话，
 ## 取消选中时若还没到点会重新亮起来。
@@ -556,12 +559,12 @@ func spawnWreckage() -> void:
 
 ## 残骸存活时长（秒）按身价分档，见 §11.2 的表。
 ## 抽成静态函数，方便探针直接核对每一档，不用去生成一个敌人。
-static func wreckageLifetimeFor(reward: int) -> float:
-	if reward >= 40:
+static func wreckageLifetimeFor(_reward: int) -> float:
+	if _reward >= 40:
 		return 16.0    # 实验坦克
-	if reward >= 15:
+	if _reward >= 15:
 		return 12.0    # 重型 / 装甲坦克
-	if reward >= 6:
+	if _reward >= 6:
 		return 10.0    # 小型
 	return 8.0         # 迷你坦克 / 突击车 / 自爆车
 
@@ -628,7 +631,50 @@ func setSelected(on: bool) -> void:
 	queue_redraw()
 
 
+func setHovered(on: bool) -> void:
+	if hovered == on:
+		return
+	hovered = on
+	queue_redraw()
+
+
+func updateLifeBarPosition() -> void:
+	if lifeBar == null or not is_instance_valid(lifeBar):
+		return
+	var anchor: Node2D
+	if is_instance_valid(parent):
+		anchor = parent
+	else:
+		anchor = self
+	lifeBar.global_position = anchor.global_position + LIFE_BAR_OFFSET
+
+
+## 召唤 / 分裂 / 正常进场统一使用的出生过渡。
+## 特效播放期间完全暂停自身物理过程，结束后再恢复可见与移动，
+## 不会让敌人在出生点旁边先走半帧或从路径起点补间。
+func beginSpawnEffect(pos: Vector2) -> void:
+	visible = false
+	if lifeBar != null and is_instance_valid(lifeBar):
+		lifeBar.conceal()
+	set_physics_process(false)
+
+	var effectColor: Color = Color(0.45, 0.82, 1.0, 1.0)
+	if isBoss:
+		var bossColor: Variant = get("bossAuraColor")
+		if bossColor is Color:
+			effectColor = bossColor
+	ExplosionManage.playEnemySpawn(pos, effectColor)
+
+	await get_tree().create_timer(SPAWN_EFFECT_SECONDS).timeout
+	if not is_instance_valid(self):
+		return
+	visible = true
+	updateLifeBarPosition()
+	set_physics_process(true)
+
+
 func _physics_process(_delta):
+	updateLifeBarPosition()
 	# 选中时：扫描线转起来 + 每物理帧重绘（和 tower.gd 的写法一致）
 	if selected:
 		radarSweepAngle = fmod(radarSweepAngle + _delta * RADAR_SCAN_SPEED, TAU)
@@ -644,18 +690,20 @@ func _physics_process(_delta):
 		freeSelf()
 
 
-## 选中时画攻击范围 —— **与防御塔完全同一套画法**（tower.gd::_draw）：
+## 普通敌人选中时画攻击范围 —— **与防御塔完全同一套画法**（tower.gd::_draw）：
 ## 同一个颜色、同样的填充/外圈/3 道同心环/旋转扫描扇 + 扫描线。
 ##
 ## 玩家反馈"应该和防御塔点击显示攻击范围一样"，所以这里刻意不另设计一套样式；
-## 参数与 tower.gd 逐条对齐（0.12 填充 / 0.8 外圈 / 内环 0.15 /
-## 24 段扇尾 60° / 扫描线 1.0 宽 2.0）。要改观感就两边一起改。
+## Boss 不走这里：它们在悬停 / 选中时显示身份色分段范围。
 ##
 ## 只在 showsRange 为真时画：维修车（治疗）与自爆车（撞击）虽然 atk > 0，
 ## 但它们的"范围"不是打塔射程，画出来会误导（见 feature_design.md §9.3）。
 func _draw() -> void:
-	if not selected or not showsRange or radarScope <= 0.0:
-		return
+	if not isBoss and selected and showsRange and radarScope > 0.0:
+		_drawEnemyRange()
+
+
+func _drawEnemyRange() -> void:
 	# Enemy follows inherit the route's turn rotation; cancel it for the world-space radar.
 	draw_set_transform(Vector2.ZERO, -global_rotation, Vector2.ONE)
 	var radarColor: Color = Color(0.25, 0.75, 1.0, 1.0)
@@ -691,17 +739,3 @@ func _draw() -> void:
 		2.0
 	)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	if lifeBar == null or not is_instance_valid(lifeBar):
-		return
-	# ⚠️ parent 可能为 null：`parent` 是各子类 `_ready()` 里
-	#    `get_parent() as PathFollow2D` 拿到的。只要敌人不是挂在 PathFollow2D 下
-	#    （编辑器里预览、单独实例化、测试场景里直接 add_child 到地图），它就会是 null。
-	#
-	#    这一行原本是无保护的 `lifeBar.global_position = parent.global_position + ...`，
-	#    一旦 parent 为 null，**整个 _draw() 在最后一行抛异常**。射程圈是在这行之前画的，
-	#    所以表现就是"圈画出来了但不会更新"—— 重绘每次都中断在半路。
-	if parent == null or not is_instance_valid(parent):
-		# 没挂在路径上：直接用自己的位置，射程圈和血条都还能正常显示
-		lifeBar.global_position = global_position + LIFE_BAR_OFFSET
-		return
-	lifeBar.global_position = parent.global_position + LIFE_BAR_OFFSET

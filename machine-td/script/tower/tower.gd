@@ -119,6 +119,7 @@ var overkill: int = 0      ## 溢出伤害（打死时多出来的部分），�
 
 var skillEffectNode: Node2D
 var invincibleEffectNode: Node2D
+var silenceEffectNode: Node2D
 
 
 func _ready() -> void:
@@ -558,6 +559,21 @@ func applySilence(seconds: float) -> void:
 		return
 	silencedLeft = maxf(silencedLeft, seconds)
 	canShot = false
+	setSilencedVisual(true)
+
+
+func setSilencedVisual(on: bool) -> void:
+	if on:
+		if not is_instance_valid(silenceEffectNode):
+			silenceEffectNode = SKILL_EFFECT_SCENE.instantiate() as Node2D
+			silenceEffectNode.set("effectStyle", "jammed")
+			silenceEffectNode.set("effectColor", Color(0.82, 0.45, 1.0, 1.0))
+			silenceEffectNode.set("persistent", true)
+			add_child(silenceEffectNode)
+		return
+	if is_instance_valid(silenceEffectNode):
+		silenceEffectNode.queue_free()
+	silenceEffectNode = null
 
 
 ## 1 级的 reload。查 game.gd 的 towerInfo（那里存的就是 1 级数值）。
@@ -803,6 +819,8 @@ func _physics_process(delta: float) -> void:
 		#   只有冷却也已经走完时才直接恢复；冷却还没走完就交给 onDelayTimeout。
 		if silencedLeft <= 0.0 and (delayTimer == null or delayTimer.time_left <= 0.0):
 			canShot = true
+		if silencedLeft <= 0.0:
+			setSilencedVisual(false)
 	if invincible: # 无敌期间
 		invincibleLeft -= delta
 		if invincibleLeft <= 0.0:

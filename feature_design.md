@@ -4,9 +4,8 @@
 >
 > **文档版本**：v2.5
 > **创建日期**：2026-08-19
-> **最近更新**：2026-11-01 —— **§二十一 模块 A「结算战报」已实现**：
-> 结算页新增「塔 / 占比 / 伤害 / 击杀」四列表格（前 5 座）+ 漏怪类型汇总。
-> 纯统计，不碰任何战斗数值；探针 16 项断言全过。§二十一 其余模块仍是设计稿。
+> **最近更新**：2026-11-20 —— **§十九 Boss 范围提示与塔沉默特效已实现**：
+> Boss 攻击范围仅在悬停 / 选中时显示 Boss 专属分段警戒环；压制者沉默期间，受影响的塔显示紫色干扰特效。
 > **上一版**：2026-10-24（§十八 塔技能已实现：9 座塔全覆盖，技能只提供派生值、与升级系统互不覆盖）
 > **适用项目**：Machine-TD（Godot 4.7 塔防游戏）
 
@@ -2657,7 +2656,7 @@ func _physics_process(delta: float) -> void:
 | 应对 | **分散建塔**，别把输出全押在光环里；或者集火速杀（它的血是最薄的之一） |
 | 实现 | 沉默 = 给塔一个 `silencedLeft`（同 §十八 的 `skillDisabledLeft` 思路），`fire()` 里挡 |
 | 为什么有趣 | 唯一直接惩罚"塔堆在一起"的敌人 —— 和"塔靠击杀升级所以要分散"形成呼应 |
-| 视觉 | 复用 `scout_drone_v2_*`（悬浮感）+ 地面画一圈**紫色脉动光环**（`_draw`，同敌人范围圈做法） |
+| 视觉 | 复用 `scout_drone_v2_*`（悬浮感）；悬停 / 选中显示紫色分段范围环，被沉默的塔显示持续紫色干扰特效 |
 
 #### ⑥ 炮艇 `bossGunship` —— 打"没建防空"的人（**飞行单位**）
 
@@ -2669,7 +2668,7 @@ func _physics_process(delta: float) -> void:
 | 另一层压力 | 它一边飞一边拆塔，逼玩家在"补防空"和"补输出"之间取舍 |
 | 约束 | 走**常规路线**（不新增空中航线），所以仍需在到达基地前拦下；`lossPoints` 给 4 |
 | 为什么有趣 | 前 5 种全是地面单位，"防空塔只在打无人机时有用"这个印象需要被重新建立 |
-| 视觉 | 复用 `attack_helicopter_v2_body.*` + 旋翼帧，放大 1.4、`modulate` 偏紫；地面画一圈**淡紫光环**标出它的投弹范围 |
+| 视觉 | 复用 `attack_helicopter_v2_body.*` + 旋翼帧，放大 1.4、`modulate` 偏紫；悬停 / 选中显示淡紫分段范围环标出投弹范围 |
 
 > ⚠️ 注意：这是**小 boss**，不是大 boss。飞行单位做成大 boss 会把可用塔压到 3 座、
 > 整场变成单一解法（见 19.3 末尾"不做的"）。做成小 boss 就只是"这一关要留防空"。
@@ -2775,7 +2774,7 @@ if waveNo == bigBossWave and bigBossType != null:
 3. **美术缺口：先用"可读性"顶替。**
    Boss 在没有专属美术前，靠三件事让玩家一眼认出它是 boss：
    - **尺寸**：比同类大 1.25~1.6 倍
-   - **地面光环**：`_draw()` 画一圈本类型的颜色（复用敌人攻击范围圈的画法，零额外资源）
+   - **范围提示**：悬停 / 选中时显示本类型身份色的分段威胁环；未交互时不常驻显示范围
    - **顶部大血条**
 
    ⚠️ **放大位图会糊。** 素材是 SVG，Godot 导入时按 `width`/`height` 栅格化成位图；
@@ -2813,6 +2812,18 @@ if waveNo == bigBossWave and bigBossType != null:
 
 10. **性能**：巢母 + 要塞的召唤物会叠加同屏数量，需与无尽模式的同屏上限（90）对齐；
    召唤前先查 `get_tree().get_nodes_in_group("enemy").size()`。
+
+11. **Boss 范围提示与普通敌人区分。**
+    Boss 的攻击范围只在悬停或选中时显示；采用 Boss 自身身份色、分段外环和刻度线，
+    不复用普通敌人的青色扫描雷达。没有攻击范围的 Boss 不显示虚构范围。
+
+12. **塔受 Boss 效果时必须有明确反馈。**
+    压制者命中后，塔在沉默期间显示持续干扰特效；沉默结束或塔被移除时特效随状态清除，
+    不改变既有伤害、开火冷却与沉默时长。
+
+13. **召唤与分裂必须从指定路径进度出生。**
+    `base_level.spawnEnemy()` 在挂载敌人节点后再写入 `progress`，避免首帧停在路线起点。
+    召唤体 / 分裂体统一播放出生特效：播放期间隐藏敌人并暂停物理过程，特效结束后再出现并恢复移动。
 
 ### 19.8 UI
 
@@ -2875,6 +2886,7 @@ if waveNo == bigBossWave and bigBossType != null:
 - 第 **6 / 9 / 12 / 15** 关同时有小 boss 与大 boss，其余 boss 关只有小 boss
 - Boss 血条出现、数值与 `hp` 同步、死亡后隐藏
 - Boss 不显示头顶血条
+- Boss 攻击范围默认隐藏，悬停 / 选中显示身份色分段警戒环；普通敌人仍使用原青色点击范围
 - Boss 与普通敌人同屏时，`finish()` 仍能正常结算
 
 **逐个类型**
@@ -2883,11 +2895,12 @@ if waveNo == bigBossWave and bigBossType != null:
 - **巢母**：召唤间隔 ≈6s、每次 3 只；**本体死亡后不再召唤**；召唤物不超过同屏上限
 - **突袭者**：baseSpeed ≈90；被 EMP 减速后明显变慢（验证"可被减速"）
 - **分裂体**：死亡后场上多出 **2 个**、各本体最大血量的 40%；小号不再分裂
-- **压制者**：光环内的塔在周期内 `silencedLeft > 0` 且**打不出子弹**；范围外的塔不受影响
+- **压制者**：光环内的塔在周期内 `silencedLeft > 0` 且**打不出子弹**，并显示紫色干扰特效；状态结束后特效消失；范围外的塔不受影响
 - **炮艇（飞行）**：`flying == true`；**EMP 对它无效**（`addSlow` 后 `speed` 不变 ——
   `emp_tower.onRadarAreaEntered` 本来就过滤 `area.flying`）；地面塔（机枪 / 加农 / 铁箱等）
   **打不到**它，无人机 / 激光 / 火箭可以；它的投弹能对塔造成伤害
 - **要塞**：<50% 血后攻速/移速提升、**免疫减速**（`addSlow` 后 `speed` 不变）
+- **装甲列车**：未交互时不显示范围；悬停 / 选中车厢时，显示该节 `BaseTurret` 的真实射程
 
 **记录**
 
@@ -2902,7 +2915,8 @@ if waveNo == bigBossWave and bigBossType != null:
 
 | 文件 | 作用 |
 |---|---|
-| `script/enemy/boss/boss.gd` | Boss 基类：读 Boss 字段、画**脉冲光环**、`summonAt()`（带 progress 的召唤）、`tickShooter()`、`addSlow()` 免疫钩子 |
+| `script/enemy/boss/boss.gd` | Boss 基类：读 Boss 字段、悬停 / 选中时绘制身份色分段范围、`summonAt()`（带 progress 的召唤）、`tickShooter()`、`addSlow()` 免疫钩子 |
+| `script/enemy/boss/boss_train.gd` | 列车车厢：悬停 / 选中时显示挂载炮塔的实际攻击范围 |
 | `script/enemy/boss/boss_bulwark.gd` | 铁壁（无行为，全靠 `armor 0.7`） |
 | `script/enemy/boss/boss_hive.gd` | 巢母：每 6s 召唤 3 只迷你坦克；**本体死亡即停**；同屏上限 90 |
 | `script/enemy/boss/boss_charger.gd` | 突袭者（无行为，靠 speed 90） |
@@ -2915,6 +2929,7 @@ if waveNo == bigBossWave and bigBossType != null:
 | `scene/ui/boss_health_row.tscn` + `script/ui/boss_health_row.gd` | 单只 Boss 的血条行：名字、血条、分段刻度、二阶段变色 + `PHASE 2` 标签、Boss 身份色 |
 | `script/ui/boss_bar_ticks.gd` | 血条上的分段刻度（自绘 3 条线，50% 那条加粗） |
 | `script/ui/wave_banner.gd::playBoss()` | **Boss 出场横幅**（复用波次横幅实例，只换文案） |
+| `script/tower/tower.gd` + `script/fx/tower_skill_effect.gd` | 压制状态期间显示并清除塔体紫色干扰特效 |
 | `scene/test/boss_test.tscn` + `script/test/boss_test.gd` | **专用测试场景**（见下） |
 
 #### 配套改动

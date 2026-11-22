@@ -643,15 +643,6 @@ func spawnEnemy(spawnInfo: Dictionary):
 	# 那时得改用别的做法。
 	follower.v_offset = resolveOffset(spawnInfo)
 	route.add_child(follower)
-	# 可选：让敌人从路线上的**指定进度**开始。
-	# Boss 的「分裂」与「召唤」需要"在当前位置 / 稍后方"生成，
-	# 否则小号会从起点重新跑一遍整条路线，看着非常怪。
-	# `-1`（缺省）表示不指定；0 是合法进度，所以不能用 0 当哨兵。
-	var startProgress: float = float(spawnInfo.get("progress", -1.0))
-	if startProgress >= 0.0:
-		# 夹在路线长度内：越界会让 PathFollow2D 直接跑到终点、白送一次"逃脱"
-		var maxProgress: float = maxf(0.0, route.curve.get_baked_length() - 1.0)
-		follower.progress = clampf(startProgress, 0.0, maxProgress)
 
 	var enemyNode = scene.instantiate()
 	if enemyNode == null:
@@ -667,6 +658,21 @@ func spawnEnemy(spawnInfo: Dictionary):
 		enemyNode.set(key, props[key])
 
 	follower.add_child(enemyNode)
+
+	# 可选：让敌人从路线上的**指定进度**开始。
+	# 这个赋值必须放在 enemyNode.add_child() 之后：先进路线再挂敌人，
+	# 可以避免首帧残留在路线起点，再下一帧才"飞"到召唤位置。
+	var startProgress: float = float(spawnInfo.get("progress", -1.0))
+	if startProgress >= 0.0:
+		var maxProgress: float = maxf(0.0, route.curve.get_baked_length() - 1.0)
+		follower.progress = clampf(startProgress, 0.0, maxProgress)
+	else:
+		follower.progress = 0.0
+
+	# 新的出生特效由敌人本体统一管理：特效播放期间不移动、不受攻击、
+	# 特效结束后再恢复正常物理过程。
+	if bool(spawnInfo.get("spawnEffect", true)) and enemyNode.has_method("beginSpawnEffect"):
+		enemyNode.call("beginSpawnEffect", follower.global_position)
 
 	# 可选：血量系数（Boss 的分裂体小号需要"40% 血"）。
 	# 放在 add_child 之后：此时 `_ready` 已经跑过、hp/maxHp 都是满的。

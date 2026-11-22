@@ -92,6 +92,15 @@ func _draw() -> void:
 				var point: Vector2 = Vector2.from_angle(angle) * radius
 				draw_circle(point, 4.0, color)
 				draw_arc(point, 7.0, phase, phase + PI, 16, color, 1.2, true)
+		"jammed":
+			for i in 3:
+				var start: float = phase + TAU * float(i) / 3.0
+				draw_arc(Vector2.ZERO, radius - float(i) * 7.0,
+					start, start + PI * 0.42, 18, color, 2.5, true)
+			draw_line(Vector2(-10.0, -8.0), Vector2(-2.0, 0.0), color, 2.5, true)
+			draw_line(Vector2(-2.0, 0.0), Vector2(-7.0, 8.0), color, 2.5, true)
+			draw_line(Vector2(7.0, -9.0), Vector2(1.0, 0.0), color, 2.5, true)
+			draw_line(Vector2(1.0, 0.0), Vector2(8.0, 7.0), color, 2.5, true)
 		"armor":
 			_drawPolygon(radius, color, 6, phase * 0.35)
 			_drawPolygon(radius - 7.0, Color(effectColor.r, effectColor.g, effectColor.b, alpha * 0.45), 6, phase * 0.35)

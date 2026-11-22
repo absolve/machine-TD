@@ -2,16 +2,15 @@ extends "res://script/enemy/enemy.gd"
 ## Boss 基类（设计见 feature_design.md §十九）。
 ##
 ## 公共部分：
-##   · 从 enemyInfo 读 Boss 专属字段（tier / 光环颜色 / 光环半径）
-##   · 地面画一圈本类型颜色的**脉冲光环** —— 在没有专属美术之前，
-##     这是"一眼认出这是 boss"的主要手段（零额外资源，复用范围圈的画法）
+##   · 从 enemyInfo 读 Boss 专属字段（tier / 光环颜色 / 攻击范围）
+##   · 悬停或选中时画本类型颜色的分段威胁范围，不常驻遮挡战场
 ##   · 召唤 / 分裂用的路线工具（在自己当前位置或稍后方生成敌人）
 ##
 ## ⚠️ 子类 `_ready()` 必须调 `super._ready()`，否则 parent 与数值都不会初始化。
 
 ## bossTier 由 enemy.gd 声明（setupEnemyInfo 里从 enemyInfo 读），这里不能重复声明
 var bossAuraColor: Color = Color(0.95, 0.55, 0.25, 1.0)
-var auraRadius: float = 96.0
+var auraRadius: float = 0.0
 var auraPhase: float = 0.0
 ## 免疫减速（只有大 boss 的二阶段用）
 var immuneSlow: bool = false
@@ -21,14 +20,14 @@ func _ready() -> void:
 	parent = get_parent() as PathFollow2D
 	setupEnemyInfo()
 	readBossInfo()
+	mouse_entered.connect(setHovered.bind(true))
+	mouse_exited.connect(setHovered.bind(false))
 
 
 func readBossInfo() -> void:
 	var info: Dictionary = Game.enemyInfo.get(enemyType, {})
 	bossAuraColor = info.get("bossAuraColor", bossAuraColor)
-	auraRadius = float(info.get("scope", 0.0))
-	if auraRadius <= 0.0:
-		auraRadius = 96.0
+	auraRadius = maxf(0.0, float(info.get("scope", 0.0)))
 
 
 func _physics_process(delta: float) -> void:
@@ -42,19 +41,30 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
-	# 基类只在"被选中"时画攻击范围圈；光环是 Boss 的**常驻**标识，不受选中影响
+	# Boss 的威胁范围只在悬停 / 选中时出现，且不复用普通敌人的青色扫描圈。
 	super._draw()
-	if auraRadius <= 0.0:
+	if (not hovered and not selected) or not showsRange or auraRadius <= 0.0:
 		return
+	draw_set_transform(Vector2.ZERO, -global_rotation, Vector2.ONE)
 	var pulse: float = 0.5 + 0.5 * sin(auraPhase)
-	var fill: Color = Color(bossAuraColor.r, bossAuraColor.g, bossAuraColor.b,
-		0.07 + 0.05 * pulse)
-	var edge: Color = Color(bossAuraColor.r, bossAuraColor.g, bossAuraColor.b,
-		0.45 + 0.25 * pulse)
+	var fill: Color = Color(bossAuraColor.r, bossAuraColor.g, bossAuraColor.b, 0.06 + 0.04 * pulse)
+	var edge: Color = Color(bossAuraColor.r, bossAuraColor.g, bossAuraColor.b, 0.65 + 0.25 * pulse)
 	draw_circle(Vector2.ZERO, auraRadius, fill)
-	draw_arc(Vector2.ZERO, auraRadius, 0.0, TAU, 64, edge, 3.0)
-	draw_arc(Vector2.ZERO, auraRadius * 0.55, 0.0, TAU, 48,
-		Color(edge.r, edge.g, edge.b, edge.a * 0.6), 2.0)
+	draw_arc(Vector2.ZERO, auraRadius * 0.72, 0.0, TAU, 64,
+		Color(edge.r, edge.g, edge.b, 0.22), 1.5)
+	for i in 12:
+		var start: float = auraPhase + TAU * float(i) / 12.0
+		draw_arc(Vector2.ZERO, auraRadius, start, start + 0.30,
+			12, edge, 3.0)
+	for i in 8:
+		var angle: float = auraPhase + TAU * float(i) / 8.0
+		var direction: Vector2 = Vector2.from_angle(angle)
+		draw_line(direction * (auraRadius - 10.0), direction * (auraRadius + 2.0),
+			edge, 2.0, true)
+	var sweepEnd: Vector2 = Vector2.from_angle(auraPhase) * auraRadius
+	draw_line(Vector2.ZERO, sweepEnd, edge, 2.0, true)
+	draw_circle(Vector2.ZERO, 5.0 + pulse * 2.0, edge)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 ## 免疫减速时直接吞掉"登记减速"这一步。
@@ -88,6 +98,7 @@ func summonAt(enemyKind: int, back: float, hpScale: float = 1.0,
 	if level == null or not level.has_method("spawnEnemy"):
 		return
 	var info: Dictionary = {"type": enemyKind, "route": routeIndex()}
+	info["spawnEffect"] = true
 	if parent is PathFollow2D:
 		info["progress"] = maxf(0.0, (parent as PathFollow2D).progress - back)
 	# 横向错开：只靠 progress 前后错开会挤成一条线，弯道上尤其明显
