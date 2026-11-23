@@ -79,8 +79,8 @@ const FAST_TIME_SCALE: float = 2.0
 ##    （`hp >= level.health`，见 recordAchievements()）。星级放宽，成就门槛不放宽。
 const THREE_STAR_HEALTH_RATIO: float = 0.9
 const TWO_STAR_HEALTH_RATIO: float = 0.5
-## 上一次成功建造机甲的时刻（秒）。用 Time.get_ticks_msec() 换算，不依赖帧率。
-var mechLastBuiltMsec: int = -999999
+## 机甲建造 CD 剩余游戏时间；跟随倍速推进，暂停时停止。
+var mechBuildCooldownLeft: float = 0.0
 
 var isLastWave = false # 最后一波
 ## 本波已经播过 Boss 横幅的波次与档位：多 Boss 同波只播一次，大 Boss 可覆盖小 Boss 一次。
@@ -433,7 +433,7 @@ func placeTower(type, cost, grid, towerCoverGrid, gridSize: Vector2i = Vector2i(
 	elif type == Game.towerType.mech:
 		temp = mech.instantiate()
 		# 建造 CD 从"建成"这一刻起算
-		mechLastBuiltMsec = Time.get_ticks_msec()
+		mechBuildCooldownLeft = MECH_BUILD_COOLDOWN
 	else:
 		push_error("未知塔类型: " + str(type))
 		return
@@ -480,10 +480,9 @@ func canBuildMech() -> bool:
 	if alive >= MECH_MAX_COUNT:
 		addNotice(tr("_MechLimitReached") % MECH_MAX_COUNT)
 		return false
-	var elapsed: float = float(Time.get_ticks_msec() - mechLastBuiltMsec) / 1000.0
-	if elapsed < MECH_BUILD_COOLDOWN:
+	if mechBuildCooldownLeft > 0.0:
 		# 剩余秒数向上取整，提示"还要等几秒"而不是 0.4 这种读数
-		var left: int = int(ceil(MECH_BUILD_COOLDOWN - elapsed))
+		var left: int = int(ceil(mechBuildCooldownLeft))
 		addNotice(tr("_MechBuildCooldown") % left)
 		return false
 	return true
@@ -1179,7 +1178,11 @@ func onButtonPressed():
 	pass # Replace with function body.
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if mechBuildCooldownLeft > 0.0:
+		# Idle-process delta is unscaled; apply time_scale to keep this cooldown in game time.
+		mechBuildCooldownLeft = maxf(0.0,
+			mechBuildCooldownLeft - delta * Engine.time_scale)
 	refreshEarlyCallPanel()
 
 

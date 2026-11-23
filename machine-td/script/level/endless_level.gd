@@ -89,9 +89,9 @@ const AIR_TYPES: Array = [
 const FALLBACK_SLOT_ROWS: Array = [6, 7, 8, 9] # 两条带子之间那片"双倍覆盖区"
 const FALLBACK_SLOT_COLS: Array = [1, 28]
 
-## 本局统计（结算面板/最高记录用）：击杀总数 + 开局时间戳
+## 本局统计（结算面板/最高记录用）
 var kills: int = 0
-var startedAtMsec: int = 0
+var elapsedGameSeconds: float = 0.0
 
 
 func _ready() -> void:
@@ -118,8 +118,12 @@ func _ready() -> void:
 	if allowArea.is_empty():
 		fillFallbackAllowArea()
 	# 本局统计：所有敌人（不分地面/空中）死亡都算进击杀数
-	startedAtMsec = Time.get_ticks_msec()
 	Game.enemyDefeated.connect(onEnemyDefeated)
+
+
+func _process(delta: float) -> void:
+	# Idle-process delta is unscaled; apply time_scale for simulation-time measurements.
+	elapsedGameSeconds += delta * Engine.time_scale
 
 
 func canPlaceForType(tower_type, coverGrids: Array[Vector2i]) -> bool:
@@ -141,9 +145,7 @@ func onEnemyDefeated(_enemy, _source) -> void:
 
 ## 本局已进行的秒数（结算显示用）
 func elapsedSeconds() -> int:
-	if startedAtMsec <= 0:
-		return 0
-	return int(floor(float(Time.get_ticks_msec() - startedAtMsec) / 1000.0))
+	return int(floor(elapsedGameSeconds))
 
 
 ## 覆写基类钩子：第 waveNo 波的生成记录**现场生成**。

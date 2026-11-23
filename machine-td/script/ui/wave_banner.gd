@@ -10,10 +10,7 @@ extends "res://script/ui/battle_start_banner.gd"
 ##     waveBanner.playWave(3, [{"name": "迷你坦克", "number": 22}, ...])
 ##     waveBanner.playWave(8, rows, true)   # 最后一波，标题换成「最后一波」
 
-## 清单里每个兵种之间显示的分隔符。放在代码里而不是 .tscn —— 它不属于静态属性。
-const SEPARATOR := "    "
-
-@onready var enemyList: HBoxContainer = $center/band/content/VBox/enemyList
+@onready var enemyList: GridContainer = $center/band/content/VBox/enemyList
 ## 父类 _ready() 会把 subLabel 设成「敌人即将到来」。波次横幅里**不要这一行**：
 ## 标题已经写明是第几波、下面紧接着就是兵种清单，再来一句泛泛的副标题只是占地方。
 ## 只是把它藏起来（而不是删节点）—— 父类的 play() 仍会往它写文字，
@@ -72,15 +69,21 @@ func buildEnemyList(enemies: Array) -> void:
 	if enemies.is_empty():
 		# 没拿到编制数据时不要留一条空白横带，直接不显示这一行
 		enemyList.visible = false
+		band.custom_minimum_size.y = 210.0
 		return
 	enemyList.visible = true
-	var first: bool = true
 	for e in enemies:
-		if not first:
-			enemyList.add_child(makeSeparator())
-		first = false
-		enemyList.add_child(makeText(str(e.get("name", "?")), false))
-		enemyList.add_child(makeText("x%d" % int(e.get("number", 0)), true))
+		var item := HBoxContainer.new()
+		item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		item.alignment = BoxContainer.ALIGNMENT_CENTER
+		item.add_theme_constant_override("separation", 8)
+		item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		item.add_child(makeText(str(e.get("name", "?")), false))
+		item.add_child(makeText("x%d" % int(e.get("number", 0)), true))
+		enemyList.add_child(item)
+	# 固定每行最多 4 种，长名单改为多行，并按行数增加横幅高度。
+	var rowCount: int = ceili(float(enemies.size()) / float(enemyList.columns))
+	band.custom_minimum_size.y = maxf(210.0, 160.0 + float(rowCount) * 50.0)
 
 
 func makeText(s: String, strong: bool) -> Label:
@@ -94,13 +97,4 @@ func makeText(s: String, strong: bool) -> Label:
 	lbl.add_theme_constant_override("shadow_offset_x", 2)
 	lbl.add_theme_constant_override("shadow_offset_y", 2)
 	lbl.add_theme_font_size_override("font_size", 40 if strong else 36)
-	return lbl
-
-
-func makeSeparator() -> Label:
-	var lbl := Label.new()
-	lbl.text = SEPARATOR
-	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	lbl.add_theme_color_override("font_color", Color(1, 1, 1, 0.35))
-	lbl.add_theme_font_size_override("font_size", 36)
 	return lbl
