@@ -1,14 +1,26 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" uid="uid://utaru6ia0wse" path="res://sprite/tile/floor_slot.png" id="1_slot"]
+[ext_resource type="Texture2D" path="res://sprite/tile/floor_slot_pulse_1.png" id="1_f1"]
+[ext_resource type="Texture2D" path="res://sprite/tile/floor_slot_pulse_2.png" id="2_f2"]
+[ext_resource type="Texture2D" path="res://sprite/tile/floor_slot_pulse_3.png" id="3_f3"]
+[ext_resource type="Texture2D" path="res://sprite/tile/floor_slot_pulse_4.png" id="4_f4"]
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_slot")
+"texture": ExtResource("1_f1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_f3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_f4")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 1.33
 }]
