@@ -569,6 +569,7 @@ static func wreckageLifetimeFor(_reward: int) -> float:
 	return 8.0         # 迷你坦克 / 突击车 / 自爆车
 
 
+
 ## 恢复生命值并限制在最大值内，同时弹出"绿色 + 号"回复特效。
 ##
 ## 特效挂在 addHp 上、而不是写在 medic.gd 里：addHp 是**所有**回血的唯一入口，

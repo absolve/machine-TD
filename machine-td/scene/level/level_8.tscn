@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://cstp3bjin86bh" path="res://script/level/level_8.gd" id="2_lv"]
 [ext_resource type="TileSet" uid="uid://dt5a3lb1rlxgu" path="res://scene/level/factory_floor.tres" id="3_floor"]
 [ext_resource type="PackedScene" path="res://scene/belt.tscn" id="4_belt"]
-[ext_resource type="Shader" uid="uid://c73ywkcnnfoh6" path="res://shader/belt_flow.gdshader" id="5_40xfk"]
 [ext_resource type="PackedScene" uid="uid://llvmr0r2odio" path="res://scene/placeable_area.tscn" id="5_slot"]
 [ext_resource type="PackedScene" uid="uid://dfp2syaadtud8" path="res://scene/prop/alarm.tscn" id="7_prop_alarm"]
 [ext_resource type="PackedScene" path="res://scene/prop/vent_fan.tscn" id="7_prop_vent_fan"]
@@ -25,596 +24,6 @@ _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 1504, 1184, 0, 0, 0, 0, 1504, 864, 0, 0, 0, 0, 672, 864, 0, 0, 0, 0, 672, 608, 0, 0, 0, 0, -64, 608)
 }
 point_count = 5
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3qeya"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kl2hf"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_uqryj"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_m8k1b"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ybmud"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8nk8e"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_80byd"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_840ta"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_whkii"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_acy23"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_iimvk"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_juoyg"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wf2wn"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xb4xy"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_574em"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_h3ign"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qdp5w"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wngye"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lfaoo"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_pjxn1"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xb75b"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_aeqg2"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_axfdx"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_81678"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3t3n"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_byfrc"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_y7185"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1wclx"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_imc25"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_pyexk"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tt17i"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mfm4w"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lexcl"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vy25y"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_p7q5m"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7pnlh"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_65eam"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_nnuuw"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3hugj"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mfq67"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_i0ehb"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bbfrm"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1bht2"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_p6ssj"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0itkw"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_nsyw2"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_grr7o"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kykos"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_y2so4"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_m660y"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ipgb"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2wuwm"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fwthp"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_t76pd"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_d30ne"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_f3efb"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lgvm0"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_li7i5"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_odq88"]
-resource_local_to_scene = true
-shader = ExtResource("5_40xfk")
-shader_parameter/route_phase = 0.0
-shader_parameter/wave_length = 4.0
-shader_parameter/wave_speed = 0.35
-shader_parameter/dim = 0.45
-shader_parameter/lit = 1.45
-shader_parameter/strength = 1.0
 
 [sub_resource type="Curve2D" id="Curve2D_r3_8"]
 _data = {
@@ -644,392 +53,333 @@ curve = SubResource("Curve2D_r3_8")
 z_index = -1
 
 [node name="belt_7_0" parent="beltLayer" index="0" unique_id=69245608 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_3qeya")
 position = Vector2(480, 32)
 animation = &"ns"
 autoplay = "ns"
 routePhase = 1.75
 
 [node name="belt_7_1" parent="beltLayer" index="1" unique_id=752222622 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_kl2hf")
 position = Vector2(480, 96)
 animation = &"ns"
 autoplay = "ns"
 routePhase = 2.75
 
 [node name="belt_7_2" parent="beltLayer" index="2" unique_id=650655791 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_uqryj")
 position = Vector2(480, 160)
 animation = &"ne"
 autoplay = "ne"
 routePhase = 3.75
 
 [node name="belt_8_2" parent="beltLayer" index="3" unique_id=1564415586 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_m8k1b")
 position = Vector2(544, 160)
 autoplay = "we"
 routePhase = 4.75
 
 [node name="belt_9_2" parent="beltLayer" index="4" unique_id=839203666 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_ybmud")
 position = Vector2(608, 160)
 autoplay = "we"
 routePhase = 5.75
 
 [node name="belt_10_2" parent="beltLayer" index="5" unique_id=840511882 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_8nk8e")
 position = Vector2(672, 160)
 autoplay = "we"
 routePhase = 6.75
 
 [node name="belt_11_2" parent="beltLayer" index="6" unique_id=1290581992 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_80byd")
 position = Vector2(736, 160)
 autoplay = "we"
 routePhase = 7.75
 
 [node name="belt_12_2" parent="beltLayer" index="7" unique_id=668522237 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_840ta")
 position = Vector2(800, 160)
 autoplay = "we"
 routePhase = 8.75
 
 [node name="belt_13_2" parent="beltLayer" index="8" unique_id=625861435 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_whkii")
 position = Vector2(864, 160)
 autoplay = "we"
 routePhase = 9.75
 
 [node name="belt_14_2" parent="beltLayer" index="9" unique_id=239483246 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_acy23")
 position = Vector2(928, 160)
 autoplay = "we"
 routePhase = 10.75
 
 [node name="belt_15_2" parent="beltLayer" index="10" unique_id=1921272579 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_iimvk")
 position = Vector2(992, 160)
 autoplay = "we"
 routePhase = 11.75
 
 [node name="belt_16_2" parent="beltLayer" index="11" unique_id=2070450531 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_juoyg")
 position = Vector2(1056, 160)
 autoplay = "we"
 routePhase = 12.75
 
 [node name="belt_17_2" parent="beltLayer" index="12" unique_id=783723466 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_wf2wn")
 position = Vector2(1120, 160)
 autoplay = "we"
 routePhase = 13.75
 
 [node name="belt_18_2" parent="beltLayer" index="13" unique_id=1212602650 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_xb4xy")
 position = Vector2(1184, 160)
 autoplay = "we"
 routePhase = 14.75
 
 [node name="belt_19_2" parent="beltLayer" index="14" unique_id=550537908 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_574em")
 position = Vector2(1248, 160)
 animation = &"ws"
 autoplay = "ws"
 routePhase = 15.75
 
 [node name="belt_19_3" parent="beltLayer" index="15" unique_id=958619693 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_h3ign")
 position = Vector2(1248, 224)
 animation = &"ns"
 autoplay = "ns"
 routePhase = 16.75
 
 [node name="belt_19_4" parent="beltLayer" index="16" unique_id=513691347 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_qdp5w")
 position = Vector2(1248, 288)
 animation = &"ns"
 autoplay = "ns"
 routePhase = 17.75
 
 [node name="belt_19_5" parent="beltLayer" index="17" unique_id=1169860178 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_wngye")
 position = Vector2(1248, 352)
 animation = &"ne"
 autoplay = "ne"
 routePhase = 18.75
 
 [node name="belt_20_5" parent="beltLayer" index="18" unique_id=304899962 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_lfaoo")
 position = Vector2(1312, 352)
 autoplay = "we"
 routePhase = 19.75
 
 [node name="belt_21_5" parent="beltLayer" index="19" unique_id=228039847 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_pjxn1")
 position = Vector2(1376, 352)
 autoplay = "we"
 routePhase = 20.75
 
 [node name="belt_22_5" parent="beltLayer" index="20" unique_id=1820802891 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_xb75b")
 position = Vector2(1440, 352)
 autoplay = "we"
 routePhase = 21.75
 
 [node name="belt_23_5" parent="beltLayer" index="21" unique_id=173756740 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_aeqg2")
 position = Vector2(1504, 352)
 autoplay = "we"
 routePhase = 22.75
 
 [node name="belt_24_5" parent="beltLayer" index="22" unique_id=1852203254 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_axfdx")
 position = Vector2(1568, 352)
 autoplay = "we"
 routePhase = 23.75
 
 [node name="belt_25_5" parent="beltLayer" index="23" unique_id=255196731 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_81678")
 position = Vector2(1632, 352)
 autoplay = "we"
 routePhase = 24.75
 
 [node name="belt_26_5" parent="beltLayer" index="24" unique_id=1587535263 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_r3t3n")
 position = Vector2(1696, 352)
 autoplay = "we"
 routePhase = 25.75
 
 [node name="belt_27_5" parent="beltLayer" index="25" unique_id=1053274980 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_byfrc")
 position = Vector2(1760, 352)
 autoplay = "we"
 routePhase = 26.75
 
 [node name="belt_28_5" parent="beltLayer" index="26" unique_id=239015068 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_y7185")
 position = Vector2(1824, 352)
 autoplay = "we"
 routePhase = 27.75
 
 [node name="belt_29_5" parent="beltLayer" index="27" unique_id=1127504428 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_1wclx")
 position = Vector2(1888, 352)
 autoplay = "we"
 routePhase = 28.75
 
 [node name="belt_0_9" parent="beltLayer" index="28" unique_id=1753955187 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_imc25")
 position = Vector2(32, 608)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 31.75
 
 [node name="belt_1_9" parent="beltLayer" index="29" unique_id=629627652 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_pyexk")
 position = Vector2(96, 608)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 30.75
 
 [node name="belt_2_9" parent="beltLayer" index="30" unique_id=1109063859 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_tt17i")
 position = Vector2(160, 608)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 29.75
 
 [node name="belt_3_9" parent="beltLayer" index="31" unique_id=1622719647 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_mfm4w")
 position = Vector2(224, 608)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 28.75
 
 [node name="belt_4_9" parent="beltLayer" index="32" unique_id=1283909728 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_lexcl")
 position = Vector2(288, 608)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 27.75
 
 [node name="belt_5_9" parent="beltLayer" index="33" unique_id=1811342806 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_vy25y")
 position = Vector2(352, 608)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 26.75
 
 [node name="belt_6_9" parent="beltLayer" index="34" unique_id=1341865806 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_p7q5m")
 position = Vector2(416, 608)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 25.75
 
 [node name="belt_7_9" parent="beltLayer" index="35" unique_id=1321104582 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_7pnlh")
 position = Vector2(480, 608)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 24.75
 
 [node name="belt_8_9" parent="beltLayer" index="36" unique_id=128501872 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_65eam")
 position = Vector2(544, 608)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 23.75
 
 [node name="belt_9_9" parent="beltLayer" index="37" unique_id=865297275 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_nnuuw")
 position = Vector2(608, 608)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 22.75
 
 [node name="belt_10_9" parent="beltLayer" index="38" unique_id=898658291 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_3hugj")
 position = Vector2(672, 608)
 animation = &"sw"
 autoplay = "sw"
 routePhase = 21.75
 
 [node name="belt_10_10" parent="beltLayer" index="39" unique_id=1364853891 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_mfq67")
 position = Vector2(672, 672)
 animation = &"sn"
 autoplay = "sn"
 routePhase = 20.75
 
 [node name="belt_10_11" parent="beltLayer" index="40" unique_id=1500091131 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_i0ehb")
 position = Vector2(672, 736)
 animation = &"sn"
 autoplay = "sn"
 routePhase = 19.75
 
 [node name="belt_10_12" parent="beltLayer" index="41" unique_id=264598274 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_bbfrm")
 position = Vector2(672, 800)
 animation = &"sn"
 autoplay = "sn"
 routePhase = 18.75
 
 [node name="belt_10_13" parent="beltLayer" index="42" unique_id=2118149797 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_1bht2")
 position = Vector2(672, 864)
 animation = &"en"
 autoplay = "en"
 routePhase = 17.75
 
 [node name="belt_11_13" parent="beltLayer" index="43" unique_id=1480356896 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_p6ssj")
 position = Vector2(736, 864)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 16.75
 
 [node name="belt_12_13" parent="beltLayer" index="44" unique_id=1124580846 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_0itkw")
 position = Vector2(800, 864)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 15.75
 
 [node name="belt_13_13" parent="beltLayer" index="45" unique_id=1706299191 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_nsyw2")
 position = Vector2(864, 864)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 14.75
 
 [node name="belt_14_13" parent="beltLayer" index="46" unique_id=802977009 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_grr7o")
 position = Vector2(928, 864)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 13.75
 
 [node name="belt_15_13" parent="beltLayer" index="47" unique_id=1547313116 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_kykos")
 position = Vector2(992, 864)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 12.75
 
 [node name="belt_16_13" parent="beltLayer" index="48" unique_id=2071512818 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_y2so4")
 position = Vector2(1056, 864)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 11.75
 
 [node name="belt_17_13" parent="beltLayer" index="49" unique_id=1036253733 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_m660y")
 position = Vector2(1120, 864)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 10.75
 
 [node name="belt_18_13" parent="beltLayer" index="50" unique_id=700085279 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_0ipgb")
 position = Vector2(1184, 864)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 9.75
 
 [node name="belt_19_13" parent="beltLayer" index="51" unique_id=509923404 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_2wuwm")
 position = Vector2(1248, 864)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 8.75
 
 [node name="belt_20_13" parent="beltLayer" index="52" unique_id=311733879 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_fwthp")
 position = Vector2(1312, 864)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 7.75
 
 [node name="belt_21_13" parent="beltLayer" index="53" unique_id=827988415 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_t76pd")
 position = Vector2(1376, 864)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 6.75
 
 [node name="belt_22_13" parent="beltLayer" index="54" unique_id=1774692021 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_d30ne")
 position = Vector2(1440, 864)
 animation = &"ew"
 autoplay = "ew"
 routePhase = 5.75
 
 [node name="belt_23_13" parent="beltLayer" index="55" unique_id=436067297 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_f3efb")
 position = Vector2(1504, 864)
 animation = &"sw"
 autoplay = "sw"
 routePhase = 4.75
 
 [node name="belt_23_14" parent="beltLayer" index="56" unique_id=918312808 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_lgvm0")
 position = Vector2(1504, 928)
 animation = &"sn"
 autoplay = "sn"
 routePhase = 3.75
 
 [node name="belt_23_15" parent="beltLayer" index="57" unique_id=326906983 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_li7i5")
 position = Vector2(1504, 992)
 animation = &"sn"
 autoplay = "sn"
 routePhase = 2.75
 
 [node name="belt_23_16" parent="beltLayer" index="58" unique_id=1145927144 instance=ExtResource("4_belt")]
-material = SubResource("ShaderMaterial_odq88")
 position = Vector2(1504, 1056)
 animation = &"sn"
 autoplay = "sn"
